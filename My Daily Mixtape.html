@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daily Mixtape 🎧</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <section id="calendar-view" class="view-section">
+            <header class="calendar-header">
+                <div class="header-top-row">
+                    <h1>My Mixtape Archive 🗂️</h1>
+                    <div class="theme-selector">
+                        <button class="theme-btn" data-theme="green" style="background: #1DB954;"></button>
+                        <button class="theme-btn" data-theme="purple" style="background: #9D4EDD;"></button>
+                        <button class="theme-btn" data-theme="blue" style="background: #4169E1;"></button>
+                        <button class="theme-btn" data-theme="pink" style="background: #FF6584;"></button>
+                        <button id="mode-toggle-btn" class="mode-toggle-btn">☀️</button>
+                    </div>
+                </div>
+                <div class="calendar-nav">
+                    <button id="prev-month-btn" class="nav-btn">◀</button>
+                    <h2 id="month-title">2026년 3월</h2>
+                    <button id="next-month-btn" class="nav-btn">▶</button>
+                </div>
+            </header>
+            
+            <ul class="weekdays">
+                <li class="sun">일</li><li>월</li><li>화</li><li>수</li><li>목</li><li>금</li><li class="sat">토</li>
+            </ul>
+            <ul id="calendar-grid" class="calendar-grid"></ul>
+
+            <div class="button-group">
+                <button id="view-uncompleted-btn" class="action-btn" style="position: relative;">
+                    📼 미완료 트랙
+                    <span id="uncompleted-badge" class="badge hidden">0</span>
+                </button>
+                <button id="view-important-btn" class="action-btn important-btn">⭐ 중요 트랙</button>
+            </div>
+        </section>
+
+        <section id="todo-view" class="view-section hidden">
+            <button id="back-btn" class="back-btn">◀ 달력으로</button>
+            <main class="player-container">
+                <header class="player-header">
+                    <div class="header-top">
+                        <h1>My Daily Mixtape 🎧</h1>
+                        <p class="date" id="current-date"></p>
+                    </div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+                </header>
+                <section class="input-section">
+                    <input type="text" id="track-input" placeholder="새로운 트랙을 입력하세요...">
+                    <button id="add-btn">+</button>
+                </section>
+                <ul id="playlist"></ul>
+                <div id="empty-state" class="empty-state"><p>추가된 트랙이 없습니다. 🎵</p></div>
+            </main>
+        </section>
+
+        <section id="archive-view" class="view-section hidden">
+            <button id="back-from-archive-btn" class="back-btn">◀ 달력으로</button>
+            <main class="player-container">
+                <header class="player-header"><h1 id="archive-title">Archive</h1></header>
+                <div id="archive-list-container"></div>
+                <div id="archive-empty-state" class="empty-state"></div>
+            </main>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
